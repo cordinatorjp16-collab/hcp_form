@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Liv.52 GNX - HCP Questionnaire</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      margin: 0;
+      padding: 20px;
+      background-color: #f8f9fa;
+      color: #212529;
+    }
+    h2 {
+      text-align: center;
+      color: #2c3e50;
+    }
+    form {
+      max-width: 900px;
+      margin: auto;
+      background: white;
+      padding: 30px;
+      border-radius: 8px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+    .form-group { margin-bottom: 25px; }
+    label { font-weight: 600; display: block; margin-bottom: 10px; }
+    input[type="text"], textarea, select {
+      width: 100%; padding: 10px; border: 1px solid #ccc;
+      border-radius: 4px; font-size: 15px; margin-top: 5px; margin-bottom: 10px;
+    }
+    textarea { resize: vertical; }
+    .checkbox-group, .radio-group { display: flex; flex-direction: column; gap: 8px; }
+    .sub-group { display: flex; gap: 10px; margin-bottom: 10px; }
+    .sub-group > div { flex: 1; }
+    .scale-options { display: flex; justify-content: space-between; flex-wrap: wrap; }
+    button[type="submit"] {
+      padding: 12px 20px; background-color: #2c3e50; color: white;
+      font-size: 16px; border: none; border-radius: 5px; cursor: pointer;
+    }
+    button[type="submit"]:hover { background-color: #1a252f; }
+    .add-btn {
+      background-color: #007bff; color: white; border: none; padding: 6px 12px;
+      margin-top: 5px; border-radius: 4px; cursor: pointer; font-size: 14px;
+    }
+    .add-btn:hover { background-color: #0056b3; }
+  </style>
+</head>
+<body>
+
+  <h2>Liv.52 GNX - HCP Questionnaire</h2>
+  <form id="hcpForm">
+
+    <!-- Q1 -->
+    <div class="form-group">
+      <label>1. When treating liver disorders, which hepatoprotective brands first come to your mind?</label>
+      <div id="q1-container">
+        <input type="text" name="q1[]" placeholder="Enter brand name">
+      </div>
+      <button type="button" class="add-btn" onclick="addField('q1-container', 'q1[]')">+ Add another</button>
+    </div>
+
+    <!-- Q2 -->
+    <div class="form-group">
+      <label>2. Which Liver care brand are you currently aware of? (Select all that apply)</label>
+      <div class="checkbox-group">
+        <label><input type="checkbox" name="q2[]" value="Liv.52 GNX"> Liv.52 GNX</label>
+        <label><input type="checkbox" name="q2[]" value="Liv.52 DS"> Liv.52 DS</label>
+        <label><input type="checkbox" name="q2[]" value="Legalon Forte"> Legalon Forte (Silymarin)</label>
+        <label><input type="checkbox" name="q2[]" value="Livolin Forte"> Livolin Forte</label>
+        <label><input type="checkbox" name="q2[]" value="Essentiale Forte"> Essentiale Forte</label>
+        <label><input type="checkbox" name="q2[]" value="Liverel"> Liverel</label>
+        <label><input type="checkbox" name="q2[]" value="Ursofalk"> Ursofalk</label>
+        <label><input type="checkbox" name="q2[]" value="Livercare"> Livercare</label>
+        <label><input type="checkbox" name="q2[]" value="Artichoke brands"> Artichoke brands</label>
+        <label>Other: <input type="text" name="q2_other" placeholder="Please specify"></label>
+      </div>
+    </div>
+
+    <!-- Q3 -->
+    <div class="form-group">
+      <label>3. What are the key considerations to decide while prescribing a hepatoprotective brand?</label>
+      <div id="q3-container">
+        <input type="text" name="q3[]" placeholder="Enter consideration">
+      </div>
+      <button type="button" class="add-btn" onclick="addField('q3-container', 'q3[]')">+ Add another</button>
+    </div>
+
+    <!-- Q4 -->
+    <div class="form-group">
+      <label>4. In your clinical practice, for which types of patients do you consider Liv.52 GNX most relevant and why?</label>
+      <div id="q4-container">
+        <div class="sub-group">
+          <div><input type="text" name="q4_patient[]" placeholder="Patient Type"></div>
+          <div><input type="text" name="q4_reason[]" placeholder="Reason"></div>
+        </div>
+      </div>
+      <button type="button" class="add-btn" onclick="addPatientReason()">+ Add another</button>
+    </div>
+
+    <!-- Q5 -->
+    <div class="form-group">
+      <label>5. Do you feel a challenge in terms of price while prescribing Liv.52 GNX compared to other hepatoprotective brands?</label>
+      <div class="scale-options">
+        <label><input type="radio" name="q5" value="1"> 1 – Not at all</label>
+        <label><input type="radio" name="q5" value="2"> 2 – Rarely</label>
+        <label><input type="radio" name="q5" value="3"> 3 – Sometimes</label>
+        <label><input type="radio" name="q5" value="4"> 4 – Often</label>
+        <label><input type="radio" name="q5" value="5"> 5 – Always</label>
+      </div>
+    </div>
+
+    <!-- Q6 -->
+    <div class="form-group">
+      <label>6. Is there any other challenge that limits you from prescribing Liv.52 GNX more frequently?</label>
+      <div id="q6-container">
+        <input type="text" name="q6[]" placeholder="Enter challenge">
+      </div>
+      <button type="button" class="add-btn" onclick="addField('q6-container', 'q6[]')">+ Add another</button>
+    </div>
+
+    <!-- Q7 -->
+    <div class="form-group">
+      <label>7. What best describes your current perception of Liv.52 GNX as a brand?</label>
+      <div class="radio-group">
+        <label><input type="radio" name="q7" value="Innovative"> Innovative</label>
+        <label><input type="radio" name="q7" value="Next-generation herbal formulation"> Next-generation herbal formulation</label>
+        <label><input type="radio" name="q7" value="Affordable yet effective"> Affordable yet effective</label>
+        <label><input type="radio" name="q7" value="Similar to Liv.52 DS"> Similar to Liv.52 DS</label>
+        <label>Other: <input type="text" name="q7_other" placeholder="Please specify"></label>
+      </div>
+    </div>
+
+    <!-- Q8 -->
+    <div class="form-group">
+      <label>8. How do you usually prescribe Liv.52 GNX for patients with liver disorders?</label>
+      <div class="radio-group">
+        <label><input type="radio" name="q8" value="As a first-line choice"> As a first-line choice</label>
+        <label><input type="radio" name="q8" value="For relevant patients"> For relevant patients</label>
+        <label><input type="radio" name="q8" value="For selected patients"> For selected patients</label>
+        <label><input type="radio" name="q8" value="Rare cases"> Rare cases</label>
+        <label><input type="radio" name="q8" value="I do not prescribe"> I do not prescribe Liv.52 GNX</label>
+      </div>
+    </div>
+
+    <!-- Q9 -->
+    <div class="form-group">
+      <label>9. What are the main factors that influence your decision to prescribe Liv.52 GNX?</label>
+      <div id="q9-container">
+        <input type="text" name="q9[]" placeholder="Enter factor">
+      </div>
+      <button type="button" class="add-btn" onclick="addField('q9-container', 'q9[]')">+ Add another</button>
+    </div>
+
+    <!-- Q10 -->
+    <div class="form-group">
+      <label>10. Does the convenient dosage compliance of Liv.52 GNX (one tablet BID) make you more confident to prescribe it more frequently?</label>
+      <div class="radio-group">
+        <label><input type="radio" name="q10" value="Yes"> Yes</label>
+        <label><input type="radio" name="q10" value="No"> No</label>
+        <label><input type="radio" name="q10" value="Maybe"> Maybe</label>
+      </div>
+    </div>
+
+    <div style="text-align:center">
+      <button type="submit">Submit</button>
+    </div>
+
+  </form>
+
+  <script>
+    function addField(containerId, name) {
+      const container = document.getElementById(containerId);
+      const input = document.createElement('input');
+      input.type = 'text';
+      input.name = name;
+      input.placeholder = 'Enter more';
+      container.appendChild(input);
+    }
+
+    function addPatientReason() {
+      const container = document.getElementById('q4-container');
+      const group = document.createElement('div');
+      group.className = 'sub-group';
+      group.innerHTML = `
+        <div><input type="text" name="q4_patient[]" placeholder="Patient Type"></div>
+        <div><input type="text" name="q4_reason[]" placeholder="Reason"></div>
+      `;
+      container.appendChild(group);
+    }
+
+    // ✅ Correct deployment URL
+    const scriptURL = "https://script.google.com/macros/s/AKfycbwqZFuJ7iWU3J6doZ6qvDV60Mn7ySuSvpA2f-f_pIXG_R4nX8Zv7VO7heSxm_r1-HHe/exec";
+
+    document.getElementById("hcpForm").addEventListener("submit", function(e) {
+      e.preventDefault();
+      const formData = new FormData(this);
+      const payload = {};
+      formData.forEach((value, key) => {
+        if (payload[key]) {
+          if (!Array.isArray(payload[key])) {
+            payload[key] = [payload[key]];
+          }
+          payload[key].push(value);
+        } else {
+          payload[key] = value;
+        }
+      });
+
+      fetch(scriptURL, {
+        method: "POST",
+        body: JSON.stringify(payload),
+        headers: { "Content-Type": "application/json" }
+      })
+      .then((res) => res.json())
+      .then(() => {
+        alert("✅ Form submitted successfully!");
+        document.getElementById("hcpForm").reset();
+      })
+      .catch((err) => {
+        console.error("Error!", err);
+        alert("❌ Something went wrong. Try again.");
+      });
+    });
+  </script>
+</body>
+</html>
